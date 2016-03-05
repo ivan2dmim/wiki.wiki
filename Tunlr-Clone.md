@@ -98,5 +98,9 @@ ns1 IN  A   x.x.x.x                ; external IP from venet0:0
 ; provide IP address for domain itself
 @   IN  A   x.x.x.x                ; external IP from venet0:0
 ; resolve everything with the same IP address as ns1
-*   IN  A   x.x.x.x                 ; external IP from venet0:0
+*   IN  A   x.x.x.x                ; external IP from venet0:0
 ```
+
+Restart service
+
+    $ sudo service bind9 restart
