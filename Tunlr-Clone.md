@@ -43,11 +43,13 @@ include "/etc/bind/named.conf.log";
 include "/etc/bind/rndc.key";
 
 acl "trusted" {
-    x.x.x.x;        // internal IP here ($ ip address show venet0 | grep venet0:0 | awk '{print $2}' | cut -d/ -f1)
+    x.x.x.x;        // internal IP here
+                    // $ ip address show venet0 | grep venet0:0 | awk '{print $2}' | cut -d/ -f1
     127.0.0.1;
     y.y.y.y;        // Your ISP IP here (cable/DSL)
-                           // $ curl http://ifconfig.me 2> /dev/null
-                           // $ curl http://checkip.dyndns.org 2> /dev/null | cut -d: -f2 | cut -d'<' -f1 | tr -d ' '
+                    // use one of the following command (not from your VPS)
+                    // $ curl http://ifconfig.me 2> /dev/null
+                    // $ curl http://checkip.dyndns.org 2> /dev/null | cut -d: -f2 | cut -d'<' -f1 | tr -d ' '
 };
 
 include "/etc/bind/zones.override";
