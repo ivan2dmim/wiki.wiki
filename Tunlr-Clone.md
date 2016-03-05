@@ -68,51 +68,11 @@ logging {
 ```
 `/etc/bind/zones.override`
 ```nginx
-zone "hulu.com." {
-    type master;
-    file "/etc/bind/db.override";
-};
-zone "huluim.com." {
-    type master;
-    file "/etc/bind/db.override";
-};
 zone "netflix.com." {
     type master;
     file "/etc/bind/db.override";
 };
-zone "abc.com." {
-    type master;
-    file "/etc/bind/db.override";
-};
-zone "abc.go.com." {
-    type master;
-    file "/etc/bind/db.override";
-};
-zone "fox.com." {
-    type master;
-    file "/etc/bind/db.override";
-};
-zone "link.theplatform.com." {
-    type master;
-    file "/etc/bind/db.override";
-};
-zone "nbc.com." {
-    type master;
-    file "/etc/bind/db.override";
-};
-zone "nbcuni.com." {
-    type master;
-    file "/etc/bind/db.override";
-};
 zone "pandora.com." {
-    type master;
-    file "/etc/bind/db.override";
-};
-zone "broadband.espn.go.com." {
-    type master;
-    file "/etc/bind/db.override";
-};
-zone "ip2location.com." {
     type master;
     file "/etc/bind/db.override";
 };
@@ -131,12 +91,12 @@ $TTL  86400
             86400       ; minimum TTL 1d
             )
 
-; need atleast a nameserver
+; need at least a nameserver
 @   IN  NS  ns1
 ; specify nameserver IP address
-ns1 IN  A   199.x.x.x                ; external IP from venet0:0
+ns1 IN  A   x.x.x.x                ; external IP from venet0:0
 ; provide IP address for domain itself
-@   IN  A   199.x.x.x                ; external IP from venet0:0
+@   IN  A   x.x.x.x                ; external IP from venet0:0
 ; resolve everything with the same IP address as ns1
-*   IN  A   199.x.x.x                 ; external IP from venet0:0
+*   IN  A   x.x.x.x                 ; external IP from venet0:0
 ```
