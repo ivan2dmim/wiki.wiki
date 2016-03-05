@@ -53,18 +53,6 @@ acl "trusted" {
 };
 
 include "/etc/bind/zones.override";
-
-logging {
-    channel bind_log {
-        file "/var/log/named/named.log" versions 5 size 30m;
-        severity info;
-        print-time yes;
-        print-severity yes;
-        print-category yes;
-    };
-    category default { bind_log; };
-    category queries { bind_log; };
-};
 ```
 `/etc/bind/zones.override`
 ```nginx
