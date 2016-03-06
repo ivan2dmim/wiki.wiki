@@ -164,3 +164,13 @@ sudo ./autogen.sh && sudo dpkg-buildpackage
 cd ..
 sudo dpkg -i sniproxy_*.deb
 ```
+Enable SNI Proxy
+
+`sudo sed -ri 's/(^ENABLED=)0$/\11/' /etc/default/sniproxy`
+
+Start deamon and check status
+
+```
+sudo service sniproxy start
+sudo service sniproxy status
+```
