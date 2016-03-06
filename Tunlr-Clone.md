@@ -1,10 +1,8 @@
 # Self unblock.us
 
-## Installation
+## bind9
 
-First, we need bind9
-
-    $ sudo apt-get install bind9
+`$ sudo apt-get install bind9`
     
 Configure:
 
@@ -105,14 +103,16 @@ ns1 IN  A   x.x.x.x                ; external IP from venet0:0
 
 Setup log file
 
-    sudo touch /var/log/bind.log
-    sudo chown bind:adm /var/log/bind.log
-    sudo chmod 640 /var/log/bind.log
+```
+sudo touch /var/log/bind.log
+sudo chown bind:adm /var/log/bind.log
+sudo chmod 640 /var/log/bind.log
+```
 
 Log rotation
 
 `/etc/logrotate.d/bind-local`
-```nginx
+```
 /var/log/bind.log {
     daily
     copytruncate
@@ -126,4 +126,41 @@ Log rotation
 
 Restart service
 
-    $ sudo service bind9 restart
+`sudo service bind9 restart`
+
+## SNI Proxy
+
+Install required packages
+
+```
+sudo apt-get update
+sudo apt-get install autotools-dev cdbs debhelper dh-autoreconf dpkg-dev devscripts gettext libev-dev libpcre3-dev pkg-config fakeroot
+```
+
+UDNS is currently not available in Debian stable, but a package can be easily built from the Debian testing or Ubuntu source packages:
+
+```
+cd /usr/src
+sudo mkdir udns_packaging
+cd udns_packaging
+sudo wget http://archive.ubuntu.com/ubuntu/pool/universe/u/udns/udns_0.4-1.dsc
+sudo wget http://archive.ubuntu.com/ubuntu/pool/universe/u/udns/udns_0.4.orig.tar.gz
+sudo wget http://archive.ubuntu.com/ubuntu/pool/universe/u/udns/udns_0.4-1.debian.tar.gz
+sudo tar xfz udns_0.4.orig.tar.gz
+cd udns-0.4/
+sudo tar xfz ../udns_0.4-1.debian.tar.gz
+sudo dpkg-buildpackage
+cd ../..
+sudo dpkg -i udns_packaging/libudns-dev_0.4-1_amd64.deb udns_packaging/libudns0_0.4-1_amd64.deb
+```
+
+Build and install SNI Proxy
+
+```
+cd /usr/src
+sudo git clone https://github.com/dlundquist/sniproxy.git
+cd sniproxy/
+sudo ./autogen.sh && sudo dpkg-buildpackage
+cd ..
+sudo dpkg -i sniproxy_*.deb
+```
