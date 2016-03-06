@@ -16,3 +16,13 @@ Backup original ansible hosts file
 ```
 sudo mv /etc/ansible/hosts /etc/ansible/hosts.orig
 ```
+
+## Example
+
+Install `nginx` whith sudo, askink for password
+
+```
+ansible all -s -K -m apt -a 'pkg=nginx state=installed update_cache=true'
+             ^  ^
+        sudo |  | ask for password
+```
