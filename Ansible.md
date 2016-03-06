@@ -19,6 +19,8 @@ sudo mv /etc/ansible/hosts /etc/ansible/hosts.orig
 
 ## Example
 
+Thanks to: https://serversforhackers.com/an-ansible-tutorial
+
 Install `nginx` whith sudo, askink for password
 
 ```
