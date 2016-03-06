@@ -54,6 +54,20 @@ acl "trusted" {
 
 include "/etc/bind/zones.override";
 ```
+`/etc/bind/named.conf.log`
+```nginx
+logging {
+    channel bind_log {
+        file "/var/log/bind.log" versions 5 size 30m;
+        severity info;
+        print-time yes;
+        print-severity yes;
+        print-category yes;
+    };
+    category default { bind_log; };
+    category queries { bind_log; };
+};
+```
 `/etc/bind/zones.override`
 ```nginx
 zone "netflix.com." {
@@ -87,6 +101,27 @@ ns1 IN  A   x.x.x.x                ; external IP from venet0:0
 @   IN  A   x.x.x.x                ; external IP from venet0:0
 ; resolve everything with the same IP address as ns1
 *   IN  A   x.x.x.x                ; external IP from venet0:0
+```
+
+Setup log file
+
+    sudo touch /var/log/bind.log
+    sudo chown bind:adm /var/log/bind.log
+    sudo chmod 640 /var/log/bind.log
+
+Log rotation
+
+`/etc/logrotate.d/bind-local`
+```nginx
+/var/log/bind.log {
+    daily
+    copytruncate
+    missingok
+    rotate 90
+    compress
+    notifempty
+    create 640 bind adm
+}
 ```
 
 Restart service
