@@ -17,6 +17,16 @@ Backup original ansible hosts file
 sudo mv /etc/ansible/hosts /etc/ansible/hosts.orig
 ```
 
+## Create Ansible user
+
+Add new user
+
+    $ sudo useradd -m -s /bin/bash -u 1001 ansible
+
+Set random password
+
+    $ echo ansible:$(pwgen -sy 32 1) | sudo chpasswd
+
 ## Example
 
 Thanks to: https://serversforhackers.com/an-ansible-tutorial
