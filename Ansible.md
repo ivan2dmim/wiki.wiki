@@ -27,6 +27,13 @@ Set random password
 
     $ echo ansible:$(pwgen -sy 32 1) | sudo chpasswd
 
+Allow sudo without password
+
+    $ cat <<EOS | sudo tee /etc/sudoers.d/ansible
+    ansible ALL=NOPASSWD: ALL
+    EOS
+
+
 ## Example
 
 Thanks to: https://serversforhackers.com/an-ansible-tutorial
