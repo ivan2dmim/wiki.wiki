@@ -21,7 +21,7 @@ sudo mv /etc/ansible/hosts /etc/ansible/hosts.orig
 
 Add new user
 
-    $ sudo useradd -m -s /bin/bash -u 1001 ansible
+    $ sudo useradd -m -c "Ansible user" -s /bin/bash -u 1001 ansible
 
 Set random password
 
