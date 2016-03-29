@@ -40,6 +40,10 @@ sudo apt-get update && sudo apt-get install pwgen
 ```
 
 ```
+getent passwd 1001 && echo -e "\n@@@@@@@@@@@@@@@@@@@@@@@@@@@\n@ User 1001 already exists! \n@@@@@@@@@@@@@@@@@@@@@@@@@@@"
+```
+
+```
 sudo useradd -m -c "Ansible user" -s /bin/bash -u 1001 ansible
 echo ansible:$(pwgen -sy 32 1) | sudo chpasswd
 sudo touch /etc/sudoers.d/ansible && sudo chmod 440 /etc/sudoers.d/ansible
